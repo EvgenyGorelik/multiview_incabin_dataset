@@ -9,7 +9,7 @@
   <meta property="og:description" content="Four camera views. Depth and LiDAR. One shared view of the vehicle interior. Read the paper and explore the dataset.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://evgenygorelik.github.io/multiview_incabin_dataset/">
-  <meta property="og:image" content="https://evgenygorelik.github.io/multiview_incabin_dataset/assets/sensor-overview.svg">
+  <meta property="og:image" content="https://evgenygorelik.github.io/multiview_incabin_dataset/assets/sample-rgb-boxes.jpg">
   <link rel="canonical" href="https://evgenygorelik.github.io/multiview_incabin_dataset/">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
@@ -39,9 +39,12 @@
         <a class="text-link" href="https://huggingface.co/datasets/evgenygorelik96/multiview_incabin_dataset/viewer">Browse sample previews <span aria-hidden="true">→</span></a>
       </div>
       <figure class="hero-figure">
-        <div class="figure-label"><span>01 / SENSOR OVERVIEW</span><span class="live-marker">SCHEMATIC</span></div>
-        <img src="assets/sensor-overview.svg" width="640" height="408" alt="Illustrative bus floor plan showing four RGB and depth camera views and a central LiDAR sensor.">
-        <figcaption>Four perspectives on a shared interior.<span>Illustrative sensor concept.</span></figcaption>
+        <div class="figure-label"><span>RGB CAMERAS WITH 3D ANNOTATIONS</span></div>
+        <img src="assets/sample-rgb-boxes.jpg" width="640" height="408" alt="Four RGB camera views of the bus interior with a projected 3D box around a walking occupant.">
+        <figcaption>
+          Four camera views from one annotated sample.
+          <span><a href="https://huggingface.co/datasets/evgenygorelik96/multiview_incabin_dataset/viewer/scene--rosbag2_2026_05_21-09_10_44/preview?row=963">View this sample on Hugging Face</a></span>
+        </figcaption>
       </figure>
     </section>
 
@@ -55,8 +58,26 @@
     <section id="dataset" class="dataset-section wrap" aria-labelledby="dataset-title">
       <div class="section-heading"><p class="eyebrow">The dataset</p><h2 id="dataset-title">Different sensors.<br>A shared spatial context.</h2><p>Recorded inside a digitalized German city bus, the dataset supports research into occupants and activity across multiple views. Explore the recordings by scene, with camera calibration and timestamps connecting the sensor streams.</p></div>
       <div class="sensor-grid">
-        <article class="sensor-card"><a class="image-link" href="assets/depth.svg" aria-label="Open depth sensor illustration"><img src="assets/depth.svg" width="640" height="408" loading="lazy" alt="Schematic illustrating depth measurements from a camera to surfaces at different distances."></a><div class="sensor-copy"><p class="eyebrow">02 / Depth</p><h3>Distance in every view</h3><p>Depth images complement the RGB streams with spatial measurements. Camera calibration places these measurements in a shared coordinate system.</p></div></article>
-        <article class="sensor-card"><a class="image-link lidar-image" href="assets/lidar.svg" aria-label="Open LiDAR illustration"><img src="assets/lidar.svg" width="448" height="448" loading="lazy" alt="Schematic of LiDAR scan rings and a three-dimensional bounding box."></a><div class="sensor-copy"><p class="eyebrow">03 / LiDAR</p><h3>A view in three dimensions</h3><p>Point clouds and oriented 3D boxes provide geometric context, with object IDs, attributes, actions, and velocities.</p></div></article>
+        <article class="sensor-card">
+          <a class="image-link" href="assets/sample-depth.jpg" aria-label="Open the full-size depth preview">
+            <img src="assets/sample-depth.jpg" width="640" height="408" loading="lazy" alt="Four colorized depth views of the bus interior from the RGB example above.">
+          </a>
+          <div class="sensor-copy">
+            <p class="eyebrow">Depth</p>
+            <h3>Distance in every view</h3>
+            <p>The same sample’s depth views show distances from 0 m (blue) to 10 m (red). Black marks invalid measurements.</p>
+          </div>
+        </article>
+        <article class="sensor-card">
+          <a class="image-link lidar-image" href="assets/sample-lidar-bev.jpg" aria-label="Open the full-size LiDAR preview">
+            <img src="assets/sample-lidar-bev.jpg" width="448" height="448" loading="lazy" alt="Top-down LiDAR point cloud from the same sample, with an annotation box around the occupant.">
+          </a>
+          <div class="sensor-copy">
+            <p class="eyebrow">LiDAR</p>
+            <h3>A view in three dimensions</h3>
+            <p>The top-down LiDAR preview shows the same sample’s point cloud and occupant box. <a href="https://huggingface.co/datasets/evgenygorelik96/multiview_incabin_dataset/blob/main/viewer/3d/rosbag2_2026_05_21-09_10_44/1779354740842068873/lidar_boxes.glb">Explore the scan and box in 3D</a>.</p>
+          </div>
+        </article>
       </div>
       <div class="dataset-access"><div><h3>Explore the full release</h3><p>Browse RGB, depth, and LiDAR previews, then download the original scene-organized sensor data and annotations.</p></div><a class="button button-dark" href="https://huggingface.co/datasets/evgenygorelik96/multiview_incabin_dataset">Open on Hugging Face <span aria-hidden="true">↗</span></a></div>
     </section>

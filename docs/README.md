@@ -1,8 +1,9 @@
 # Project website
 
 Static research page for the Multi-View In-Cabin Dataset. The page links to the
-paper, Hugging Face dataset and viewer, repository, and tutorial. Sensor illustrations are schematics; the dataset viewer links to the actual
-released data.
+paper, Hugging Face dataset and viewer, repository, and tutorial. The RGB, depth, and LiDAR previews come from row 963 of the
+`scene--rosbag2_2026_05_21-09_10_44` subset on Hugging Face
+(timestamp `1779354740842068873`).
 
 Enable it in **Settings → Pages → Build and deployment**:
 
