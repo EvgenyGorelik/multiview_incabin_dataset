@@ -30,6 +30,10 @@ OR
 
 ## How To Use
 
+Browse RGB images with 3D boxes, depth previews, LiDAR views, and object
+attributes in the [Hugging Face dataset viewer](https://huggingface.co/datasets/evgenygorelik96/multiview_incabin_dataset/viewer).
+Choose the `samples` subset for all recordings or a `scene--...` subset for one scene.
+
 See [tutorial](tutorial.ipynb)
 
 `NDFDataset(root)` indexes the sorted integer timestamps of JSON files in
@@ -104,6 +108,12 @@ and `scene.pcd_map` share the dataset's metadata and map without copying it.
 Indexed access, iteration, `get_sample()`, and `get_sample_files()` load data
 on demand and select sensors only within that scene. `sample.scene_id` and
 `files.scene_id` identify the recording, including for dataset-level access.
+
+Sensor and annotation indexes scan recursively. Hugging Face downloads can
+therefore use scene subfolders such as
+`cameras/color/front_left_color/images/<scene>/<timestamp>.jpg`,
+`lidar/<scene>/<timestamp>.bin`, and `bboxes_3d/<scene>/<timestamp>.json`.
+Flat local datasets continue to work.
 
 Exported paths are matched against locally indexed camera type, camera name,
 and timestamp, so moving the dataset or changing image/scan extensions does

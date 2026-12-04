@@ -15,7 +15,7 @@ def index_timestamped_files(directory, extensions):
     if not directory.is_dir():
         return {}
     entries = {}
-    for path in sorted(directory.iterdir()):
+    for path in sorted(directory.rglob("*")):
         if path.is_file() and path.suffix.lower() in extensions:
             timestamp = filename_timestamp(path)
             if timestamp is not None:

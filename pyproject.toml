@@ -30,6 +30,9 @@ classifiers = [
     "Operating System :: OS Independent"
 ]
 
+[project.optional-dependencies]
+viewer = ["datasets>=3.0", "pyarrow>=16.0", "trimesh>=4.0"]
+
 [project.urls]
 Homepage = "https://github.com/EvgenyGorelik/multiview_incabin_dataset"
 

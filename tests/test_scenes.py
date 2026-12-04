@@ -105,6 +105,27 @@ class SceneTests(unittest.TestCase):
         self.assertEqual(scene.timestamps, [100])
         self.assertIsNone(scene[0].lidar)
 
+    def test_nested_scene_folders_are_indexed(self):
+        self.camera('color', 'front', [100])
+        self.boxes([100])
+        self.scenes({'recording': {'cameras': {'front': [
+            '/old/cameras/color/front/images/100.png']},
+            'lidar': ['/old/lidar/100.bin']}})
+        for folder, filename in (
+                (self.root / 'cameras/color/front/images', '100.png'),
+                (self.root / 'bboxes_3d', '100.json')):
+            (folder / 'recording').mkdir()
+            (folder / filename).rename(folder / 'recording' / filename)
+        lidar = self.root / 'lidar/recording'
+        lidar.mkdir(parents=True)
+        np.array([[1, 2, 3, 4]], dtype=np.float32).tofile(lidar / '100.bin')
+        ds = NDFDataset(str(self.root))
+        self.assertEqual(ds.timestamps, [100])
+        sample = ds.scenes['recording'][0]
+        self.assertEqual(sample.scene_id, 'recording')
+        self.assertEqual(sample.cameras['color']['front'].image.shape, (2, 2, 3))
+        np.testing.assert_array_equal(sample.lidar.points, [[1, 2, 3]])
+
     def test_missing_scene_metadata(self):
         self.boxes([100])
         ds = NDFDataset(str(self.root))
